@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareConnect - Your Home for Health</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f2ff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .navbar {
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #007bff;
+      padding-left: 10px;
+    }
+
+    nav {
+      display: flex;
+      gap: 60px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000000;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: #007bff;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .auth-buttons button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+
+   
+    .login { background-color: #f0f0f0; }
+    .signup { background-color: #007bff; color: white; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .hamburger div {
+       
+      width: 15px;
+      height: 1px;
+      margin: 3px 11px;
+      align-items: center;
+      background-color: #333;
+     
+    }
+
+    .sidenav {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: white;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .sidenav a {
+      margin: 10px 0;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .closebtn {
+      align-self: flex-start;
+      font-size: 24px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 60px 20px;
+      background-color: #e6f2ff;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      color: #007bff;
+      margin: -20px 0 20px;
+      
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-bar select, .search-bar input {
+      padding: 12px;
+      width: 200px;
+      font-size: 16px;
+    }
+
+    .search-bar button {
+      padding: 12px 20px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .response {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+    }
+
+    h2 {
+      margin-bottom: 40px;
+      font-size: 25px;
+      color: #007bff;
+    }
+
+    .grid, .consult-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card, .consult-card, .testimonial {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover, .consult-card:hover {
+      background-color: #e9f5ff;
+      transform: translateY(-5px);
+    }
+
+    .card img, .consult-card img {
+      width: 100%;
+      height: auto;
+      max-height: 150px;
+      object-fit: contain;
+      margin-bottom: 5px;
+    }
+
+    .testimonial p {
+      font-style: normal;
+      font-size: 16px;
+    }
+
+    .app-download input {
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+      width: 200px;
+    }
+
+    .app-download button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      margin: 0 5px;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 700px) {
+      nav, .auth-buttons {
+        display: none;
+      }
+      
+      .navbar {
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding-top: 60px;
+        
+      }
+       .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding-left: 0;
+        font-size: 24px;
+        
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .sidenav {
+        display: none;
+      }
+
+      .sidenav.open {
+        display: flex;
+      }
+
+      .hero h1 {
+      
+        font-size: 25px;
+      }
+
+      .search-bar {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">CareConnect</div>
+    <div class="hamburger" onclick="document.querySelector('.sidenav').classList.add('open')">
+      <div></div><div></div><div></div>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="consult.html">Consult</a>
+      <a href="labtests.html">Labtests</a>
+
+    </nav>
+    <div class="auth-buttons">
+      <button class="login">Login</button>
+      <button class="signup">Sign Up</button>
+    </div>
+  </div>
+
+  <div class="sidenav">
+    <div class="closebtn" onclick="document.querySelector('.sidenav').classList.remove('open')">&times;</div>
+    <a href="#">Home</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="consult.html">Consult</a>
+    <a href="labtests.html">Labtests</a>
+    <a href=#>Login</a>
+    <a href="#">Sign Up</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Consult top doctors online for any health concern</h1>
+    <p>Private online consultations with verified doctors across all specialties</p>
+    <div class="search-bar">
+      <select>
+        <option>Select Location</option>
+        <option>Chennai</option><option>Hyderabad</option><option>Bangalore</option>
+        <option>Mumbai</option><option>Delhi</option><option>Coimbatore</option>
+        <option>Erode</option><option>Madurai</option><option>Salem</option><option>Trichy</option>
+      </select>
+      <select>
+        <option>Select Speciality</option>
+        <option>Cardiologist</option><option>Dentist</option><option>Psychiatrist</option>
+        <option>Pediatrician</option><option>Dermatologist</option><option>Gynecology</option>
+        <option>ENT</option><option>Orthopedist</option><option>Neurologist</option><option>General Surgeon</option>
+      </select>
+      <button onclick="document.getElementById('response').innerText='Searching for top doctors in your area...'">Search</button>
+    </div>
+    <div id="response" class="response"></div>
+  </section>
+
+  <!-- Specialties -->
+  <section class="specialties">
+    <h2>Top Specialties</h2>
+    <div class="grid">
+      <div class="card"><img src="https://cdn.pixabay.com/photo/2025/06/05/14/27/doctor-9643124_640.jpg"><h3>Cardiology</h3></div>
+      <div class="card"><img src="https://cdn.pixabay.com/photo/2024/02/16/06/26/dentist-8576790_640.png"><h3>Dentistry</h3></div>
+      <div class="card"><img src="https://cdn.pixabay.com/photo/2022/06/29/08/18/ultrasound-7291220_1280.png"><h3>Gynecology</h3></div>
+      <div class="card"><img src="https://cdn.pixabay.com/photo/2025/04/18/09/14/doctor-9542014_640.png"><h3>Pediatrics</h3></div>
+      <div class="card"><img src="https://cdn.pixabay.com/photo/2021/12/07/11/31/dermatologist-6853066_1280.png"><h3>Dermatology</h3></div>
+    </div>
+  </section>
+
+  <!-- Consult Online -->
+  <section class="consult-online">
+    <h2>Online Consultations</h2>
+    <div class="consult-grid">
+      <div class="consult-card"><img src="https://cdn.pixabay.com/photo/2020/09/13/20/24/doctor-5569298_640.png"><br><h4>Period doubts or Pregnancy</h4><br><button>CONSULT NOW</button></div>
+      <div class="consult-card"><img src="https://cdn.pixabay.com/photo/2020/12/20/12/16/diet-5846836_1280.png"><br><h4>Nutritional Meal Planning & Wellness</h4><br><button>CONSULT NOW</button></div>
+      <div class="consult-card"><img src="https://cdn.pixabay.com/photo/2025/06/11/16/49/veterinarian-9654835_640.png"><br><h4>Routine Care for Your Furry Friends</h4><br><button>CONSULT NOW</button></div>
+      <div class="consult-card"><img src="download.png"><br><h4>Child Health & Minor Illness Queries</h4><br><button>CONSULT NOW</button></div>
+      <div class="consult-card"><img src="https://cdn.pixabay.com/photo/2024/05/02/10/27/therapist-8734356_1280.png"><br><h4>Depression or Anxiety</h4><br><button>CONSULT NOW</button></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="grid">
+      <div class="testimonial"><p>"CareConnect helped me consult a doctor within minutes. Super easy!"</p></div>
+      <div class="testimonial"><p>"Professional doctors, quick responses. Highly recommended!"</p></div>
+      <div class="testimonial"><p>"I didn't need to leave my house to get quality care. Love it!"</p></div>
+    </div>
+  </section>
+
+  <!-- App Download -->
+  <section class="app-download">
+    <h2>Download the CareConnect App</h2>
+    <p>Access video consultation with India’s top doctors on the CareConnect app. Connect with doctors online, available 24/7, from the comfort of your home.</p>
+    <p>Get the link to download the app</p>
+    <input type="tel" placeholder="+91 Enter phone number" required maxlength="14" pattern="[0-9]{10}">
+    <form method="get" action="">
+      <button type="submit">Send SMS</button>
+    </form>
+    <br><br>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" height="40">
+    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40">
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 CareConnect. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="#">Help</a>
+    </div>
+  </footer>
+
+</body>
+</html>

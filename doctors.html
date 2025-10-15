@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareConnect - Doctors</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f2ff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .navbar {
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #007bff;
+      padding-left: 10px;
+    }
+
+    nav {
+      display: flex;
+      gap: 60px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000000;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #007bff;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .auth-buttons button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .login { background-color: #f0f0f0; }
+    .signup { background-color: #007bff; color: white; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 15px;
+      height: 1px;
+      margin: 3px 11px;
+      background-color: #333;
+    }
+
+    .sidenav {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: white;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .sidenav a {
+      margin: 10px 0;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .closebtn {
+      align-self: flex-start;
+      font-size: 24px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-size: 24px;
+      color: #007bff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #007bff;
+    }
+
+    .card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .stats {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background-color: transparent;
+      
+    }
+
+    .stats h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      border: #000000 3px solid;
+      border-radius: 10px;
+
+    }
+
+    .stats-grid div {
+      font-size: 18px;
+     
+      color: #000000;
+    }
+
+    .footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      margin: 0 5px;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      nav, .auth-buttons {
+        display: none;
+      }
+
+      .navbar {
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding-top: 60px;
+      }
+
+      .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding-left: 0;
+        font-size: 24px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .sidenav {
+        display: none;
+      }
+
+      .sidenav.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">CareConnect</div>
+    <div class="hamburger" onclick="document.querySelector('.sidenav').classList.add('open')">
+      <div></div><div></div><div></div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="consult.html">Consult</a>
+      <a href="labtests.html">Labtests</a>
+    </nav>
+    <div class="auth-buttons">
+      <button class="login">Login</button>
+      <button class="signup">Sign Up</button>
+    </div>
+  </div>
+
+  <div class="sidenav">
+    <div class="closebtn" onclick="document.querySelector('.sidenav').classList.remove('open')">&times;</div>
+    <a href="index.html">Home</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="consult.html">Consult</a>
+    <a href="labtests.html">Labtests</a>
+    <a href="#">Login</a>
+    <a href="#">Sign Up</a>
+  </div>
+
+  <h1>Meet Our Verified Doctors</h1>
+
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGluZGlhbiUyMGRvY3RvcnN8ZW58MHx8MHx8fDA%3D"><h3>Dr. Neha Sharma</h3><p>Cardiologist, Chennai</p><p>15+ years experience</p></div>
+    <div class="card"><img src="https://plus.unsplash.com/premium_photo-1661745717091-488b4d4af658?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fGluZGlhbiUyMGRvY3RvcnN8ZW58MHx8MHx8fDA%3D"><h3>Dr. Arjun Rao</h3><p>Dermatologist, Bangalore</p><p>8+ years experience</p></div>
+    <div class="card"><img src="https://plus.unsplash.com/premium_photo-1682089874677-3eee554feb19?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW5kaWFuJTIwZG9jdG9yc3xlbnwwfHwwfHx8MA%3D%3D"><h3>Dr. Meera Nair</h3><p>Pediatrician, Hyderabad</p><p>10+ years experience</p></div>
+    <div class="card"><img src="https://plus.unsplash.com/premium_photo-1661578549774-7906388bc733?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjg1fHxpbmRpYW4lMjBkb2N0b3JzfGVufDB8fDB8fHww"><h3>Dr. Ramesh Iyer</h3><p>Psychiatrist, Mumbai</p><p>12+ years experience</p></div>
+    <div class="card"><img src="https://plus.unsplash.com/premium_photo-1661746203148-dbc5fba1b262?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDZ8fHxlbnwwfHx8fHw%3D"><h3>Dr.Iyraah Nazim</h3><p>Dentist, Kochi</p><p>9+ years experience</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1659353888221-42ac1b5b0532?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDB8fGluZGlhbiUyMGRvY3RvcnN8ZW58MHx8MHx8fDA%3D"><h3>Dr. Vivek Singh</h3><p>General Physician, Pune</p><p>11+ years experience</p></div>
+    <div class="card"><img src="https://plus.unsplash.com/premium_photo-1677165653258-600290a50dd3?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGZlbWFsZSUyMGluZGlhbiUyMGRvY3RvcnN8ZW58MHx8MHx8fDA%3D"><h3>Dr. Priya Gupta</h3><p>Gynecologist, Delhi</p><p>14+ years experience</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1622475441028-8927e3772656?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTMxfHxpbmRpYW4lMjBkb2N0b3JzfGVufDB8fDB8fHww"><h3>Dr. Anil Kumar</h3><p>Orthopedic Surgeon, Chennai</p><p>20+ years experience</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1673865641073-4479f93a7776?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjQyfHxmZW1hbGUlMjBpbmRpYW4lMjBkb2N0b3JzfGVufDB8fDB8fHww"><h3>Dr. Sita Rao</h3><p>ENT Specialist, Bangalore</p><p>6+ years experience</p></div>
+    <div class="card"><img src="https://plus.unsplash.com/premium_photo-1661745996675-24e3fead19c4?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTA1fHxpbmRpYW4lMjBkb2N0b3JzfGVufDB8fDB8fHww"><h3>Dr. Rahul Verma</h3><p>Neurologist, Hyderabad</p><p>18+ years experience</p></div>
+    <div class="card"><img src="https://media.istockphoto.com/id/1292012984/photo/portrait-female-doctor-stock-photo.jpg?s=612x612&w=0&k=20&c=u75XzgB3QWKj9EM3WQyhQQpgU9OhKaRe77a-LP7I1M8="><h3>Dr. Anita Desai</h3><p>Oncologist, Mumbai</p><p>22+ years experience</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1659353887617-8cf154b312c5?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGluZGlhbiUyMGRvY3RvcnN8ZW58MHx8MHx8fDA%3D"><h3>Dr. Sanjay Kapoor</h3><p>Urologist, Delhi</p><p>16+ years experience</p></div>
+  </div>
+
+  <section class="stats">
+    <h3>Instant appointment with doctors. Guaranteed.</h3>
+    <div class="stats-grid">
+      <div>100,000+ Verified doctors</div>
+      <div>3M+ Patient recommendations</div>
+      <div>25M+ Patients/year</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 CareConnect. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="#">Help</a>
+    </div>
+  </footer>
+</body>
+</html>
